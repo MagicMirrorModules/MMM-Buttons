@@ -7,7 +7,7 @@
  *
  */
 
-const {spawn, execSync} = require("child_process");
+const { spawn, execSync } = require("child_process");
 const Log = require("logger");
 const NodeHelper = require("node_helper");
 const fs = require("fs");
@@ -31,7 +31,7 @@ module.exports = NodeHelper.create({
 
         // Check if gpiomon is installed (command -v is a POSIX shell built-in, works without `which`)
         try {
-            execSync("command -v gpiomon", {stdio: "ignore"});
+            execSync("command -v gpiomon", { stdio: "ignore" });
             this.gpiodVersion = this.getGpiodVersion();
             return true;
         } catch {
@@ -43,7 +43,7 @@ module.exports = NodeHelper.create({
 
     getGpiodVersion () {
         try {
-            const output = execSync("gpiomon --version", {encoding: "utf8"});
+            const output = execSync("gpiomon --version", { encoding: "utf8" });
             const match = output.match(/v(?<major>\d+)\./u);
             if (match) {
                 const version = parseInt(match.groups.major, 10);
@@ -92,7 +92,7 @@ module.exports = NodeHelper.create({
         if (isPress) {
             button.pressed = now;
             Log.debug(`Button ${index} (${button.name}) pressed`);
-            this.sendSocketNotification("BUTTON_DOWN", {index});
+            this.sendSocketNotification("BUTTON_DOWN", { index });
         } else if (button.pressed !== null) {
             const duration = now - button.pressed;
             button.pressed = null;
@@ -105,14 +105,16 @@ module.exports = NodeHelper.create({
         }
     },
 
+    /**
+     * Detect the correct gpiochip for the platform.
+     * RPi5 uses gpiochip4 for the GPIO header; older RPis use gpiochip0.
+     *
+     * @returns {string} The gpiochip device name.
+     */
     getGpioChip () {
-        /*
-         * Detect the correct gpiochip for the platform
-         * RPi5 uses gpiochip4 for GPIO header, older RPis use gpiochip0
-         */
         let model = "";
         try {
-            model = fs.readFileSync("/proc/device-tree/model", {encoding: "utf8"});
+            model = fs.readFileSync("/proc/device-tree/model", { encoding: "utf8" });
         } catch {
             // Fallback to gpiochip0
         }
@@ -125,12 +127,20 @@ module.exports = NodeHelper.create({
         return "gpiochip0";
     },
 
+    /**
+     * Parse libgpiod gpiomon output lines.
+     *
+     * libgpiod 2.x format: "<timestamp> <edge> <line>"
+     * Example: "1702483200.123456789 rising 24"
+     *
+     * @param {Buffer|string} data Raw gpiomon output.
+     * @param {number} index Button index.
+     * @param {number|string} pin GPIO pin or line name.
+     * @returns {void}
+     */
     parseGpiomonOutput (data, index, pin) {
-        /*
-         * libgpiod 2.x output format: "<timestamp> <edge> <line>"
-         * e.g., "1702483200.123456789 rising 24"
-         */
-        const lines = data.toString().trim().split("\n");
+        const lines = data.toString().trim()
+            .split("\n");
         for (const line of lines) {
             Log.debug(`gpiomon output for pin ${pin}: ${line}`);
             // Handle both libgpiod v2 ("rising"/"falling") and v1 ("RISING EDGE"/"FALLING EDGE") output formats
@@ -191,7 +201,7 @@ module.exports = NodeHelper.create({
             Log.error("Make sure gpiod is installed: sudo apt install gpiod");
         });
 
-        this.monitors.push({pin, process: monitor});
+        this.monitors.push({ pin, process: monitor });
     },
 
     initializeButtons () {

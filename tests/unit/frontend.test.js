@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const {describe, test} = require("node:test");
+const { describe, test } = require("node:test");
 
 let definition = null;
 const previousModule = global.Module;
@@ -30,8 +30,8 @@ const createModule = () => {
         config: {
             buttons: [
                 {
-                    shortPress: [{notification: "SHORT", payload: {action: "short"}}],
-                    longPress: [{notification: "LONG", payload: {action: "long"}}]
+                    shortPress: [{ notification: "SHORT", payload: { action: "short" } }],
+                    longPress: [{ notification: "LONG", payload: { action: "long" } }]
                 }
             ],
             minShortPressTime: 100,
@@ -44,7 +44,7 @@ const createModule = () => {
         notifications,
         updates,
         sendNotification (notification, payload) {
-            notifications.push({notification, payload});
+            notifications.push({ notification, payload });
         },
         updateDom () {
             updates.push(true);
@@ -68,12 +68,12 @@ const testButtonUpReleaseFlow = (testContext) => {
     assert.deepEqual(clearedIntervals, [42]);
     assert.equal(moduleInstance.alerts[0], false);
     assert.equal(moduleInstance.intervals[0], null);
-    assert.deepEqual(moduleInstance.notifications.map(({notification}) => notification), [
+    assert.deepEqual(moduleInstance.notifications.map(({ notification }) => notification), [
         "HIDE_ALERT",
         "LONG"
     ]);
     assert.equal(Object.hasOwn(moduleInstance.notifications[0], "payload"), true);
-    assert.deepEqual(moduleInstance.notifications[1].payload, {action: "long"});
+    assert.deepEqual(moduleInstance.notifications[1].payload, { action: "long" });
 
     const [event] = moduleInstance.eventLog;
     assert.ok(event.time);
@@ -105,8 +105,8 @@ describe("MMM-Buttons frontend", () => {
         }
 
         assert.deepEqual(moduleInstance.notifications, [
-            {notification: "SHORT", payload: {action: "short"}},
-            {notification: "SHORT", payload: {action: "short"}}
+            { notification: "SHORT", payload: { action: "short" } },
+            { notification: "SHORT", payload: { action: "short" } }
         ]);
     });
 
@@ -118,7 +118,7 @@ describe("MMM-Buttons frontend", () => {
             actions: []
         });
         assert.equal(moduleInstance.processButtonPress(0, 3000).pressType, "long");
-        assert.deepEqual(moduleInstance.notifications, [{notification: "LONG", payload: {action: "long"}}]);
+        assert.deepEqual(moduleInstance.notifications, [{ notification: "LONG", payload: { action: "long" } }]);
     });
 
     test("keeps only the configured number of debug events", () => {
@@ -126,7 +126,7 @@ describe("MMM-Buttons frontend", () => {
         moduleInstance.data.position = "bottom_left";
 
         for (const type of ["down", "up", "down"]) {
-            moduleInstance.logEvent({type, index: 0});
+            moduleInstance.logEvent({ type, index: 0 });
         }
 
         assert.equal(moduleInstance.eventLog.length, 2);

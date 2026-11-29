@@ -94,26 +94,26 @@ Module.register("MMM-Buttons", {
     },
 
     processButtonPress (index, duration) {
-        const {shortPress, longPress} = this.config.buttons[index];
+        const { shortPress, longPress } = this.config.buttons[index];
         const max = this.config.maxShortPressTime;
 
         if (shortPress && this.config.minShortPressTime <= duration && duration <= max) {
             this.sendAction(shortPress);
-            return {pressType: "short", actions: this.getActionNames(shortPress)};
+            return { pressType: "short", actions: this.getActionNames(shortPress) };
         }
 
         if (longPress && this.config.minLongPressTime <= duration) {
             this.sendAction(longPress);
-            return {pressType: "long", actions: this.getActionNames(longPress)};
+            return { pressType: "long", actions: this.getActionNames(longPress) };
         }
 
-        return {pressType: null, actions: []};
+        return { pressType: null, actions: [] };
     },
 
     buttonUp (index, duration) {
         this.handleAlertOnRelease(index);
-        const {pressType, actions} = this.processButtonPress(index, duration);
-        this.logEvent({type: "up", index, duration, pressType, actions});
+        const { pressType, actions } = this.processButtonPress(index, duration);
+        this.logEvent({ type: "up", index, duration, pressType, actions });
     },
 
     sendAction (description) {
@@ -197,7 +197,7 @@ Module.register("MMM-Buttons", {
         }
         if (notification === "BUTTON_DOWN") {
             this.buttonDown(payload.index);
-            this.logEvent({type: "down", index: payload.index});
+            this.logEvent({ type: "down", index: payload.index });
         }
     }
 });

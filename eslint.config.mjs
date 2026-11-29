@@ -1,4 +1,4 @@
-import {defineConfig} from "eslint/config";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import js from "@eslint/js";
 import markdown from "@eslint/markdown";
@@ -18,12 +18,6 @@ export default defineConfig([
         },
         extends: [js.configs.all, stylistic.configs.all],
         rules: {
-            "@stylistic/array-element-newline": ["error", "consistent"],
-            "@stylistic/function-call-argument-newline": ["error", "consistent"],
-            "@stylistic/newline-per-chained-call": ["error", {ignoreChainWithDepth: 3}],
-            "@stylistic/indent": ["error", 4],
-            "@stylistic/lines-around-comment": ["error", {beforeBlockComment: false}],
-            "@stylistic/object-property-newline": ["error", {allowAllPropertiesOnSameLine: true}],
             "@stylistic/padded-blocks": ["error", "never"],
             "@stylistic/quote-props": ["error", "as-needed"],
             "capitalized-comments": "off",
@@ -34,5 +28,5 @@ export default defineConfig([
             "sort-keys": "off"
         }
     },
-    {files: ["**/*.md"], plugins: {markdown}, language: "markdown/gfm", extends: ["markdown/recommended"]}
+    { files: ["**/*.md"], plugins: { markdown }, language: "markdown/gfm", extends: ["markdown/recommended"] }
 ]);

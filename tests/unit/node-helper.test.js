@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const Module = require("node:module");
-const {describe, test} = require("node:test");
+const { describe, test } = require("node:test");
 
 const helperPath = require.resolve("../../node_helper.js");
 const originalRequire = Module.prototype.require;
@@ -14,7 +14,7 @@ const logger = {
 Module.prototype.require = function require (request) {
     if (this.filename === helperPath) {
         if (request === "node_helper") {
-            return {create: (definition) => definition};
+            return { create: (definition) => definition };
         }
         if (request === "logger") {
             return logger;
@@ -33,9 +33,9 @@ try {
 const testActiveLowEdgesAndDuration = (testContext) => {
     const notifications = [];
     const buttonContext = {
-        buttons: [{name: "default", pressed: null}],
+        buttons: [{ name: "default", pressed: null }],
         sendSocketNotification (notification, payload) {
-            notifications.push({notification, payload});
+            notifications.push({ notification, payload });
         }
     };
     let now = 1000;
@@ -46,8 +46,8 @@ const testActiveLowEdgesAndDuration = (testContext) => {
     helper.handleGpioEvent.call(buttonContext, 0, "rising");
 
     assert.deepEqual(notifications, [
-        {notification: "BUTTON_DOWN", payload: {index: 0}},
-        {notification: "BUTTON_UP", payload: {index: 0, duration: 425}}
+        { notification: "BUTTON_DOWN", payload: { index: 0 } },
+        { notification: "BUTTON_UP", payload: { index: 0, duration: 425 } }
     ]);
     assert.equal(buttonContext.buttons[0].pressed, null);
 };
@@ -55,9 +55,9 @@ const testActiveLowEdgesAndDuration = (testContext) => {
 const testActiveHighEdges = (testContext) => {
     const notifications = [];
     const buttonContext = {
-        buttons: [{name: "active-high", activeLow: false, pressed: null}],
+        buttons: [{ name: "active-high", activeLow: false, pressed: null }],
         sendSocketNotification (notification, payload) {
-            notifications.push({notification, payload});
+            notifications.push({ notification, payload });
         }
     };
     let now = 2000;
@@ -70,15 +70,15 @@ const testActiveHighEdges = (testContext) => {
     helper.handleGpioEvent.call(buttonContext, 0, "falling");
 
     assert.deepEqual(notifications, [
-        {notification: "BUTTON_DOWN", payload: {index: 0}},
-        {notification: "BUTTON_UP", payload: {index: 0, duration: 120}}
+        { notification: "BUTTON_DOWN", payload: { index: 0 } },
+        { notification: "BUTTON_UP", payload: { index: 0, duration: 120 } }
     ]);
 };
 
 const testGpiomonOutputFormats = (testContext) => {
     const edges = [];
     testContext.mock.method(helper, "handleGpioEvent", (index, edge) => {
-        edges.push({index, edge});
+        edges.push({ index, edge });
     });
 
     helper.parseGpiomonOutput(Buffer.from([
@@ -88,8 +88,8 @@ const testGpiomonOutputFormats = (testContext) => {
     ].join("\n")), 3, 24);
 
     assert.deepEqual(edges, [
-        {index: 3, edge: "rising"},
-        {index: 3, edge: "falling"}
+        { index: 3, edge: "rising" },
+        { index: 3, edge: "falling" }
     ]);
 };
 
