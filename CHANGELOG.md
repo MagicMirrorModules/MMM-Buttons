@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.0](https://github.com/MagicMirrorModules/MMM-Buttons/compare/v2.1.3...v2.2.0) (2026-11-29)
+
+### Features
+
+* **config:** add module config schema ([95db130](https://github.com/MagicMirrorModules/MMM-Buttons/commit/95db130d7f4c7953e8cd4e940884e32cd1e01b7f))
+
+### Maintenance
+
+* add MagicMirror demo configuration ([0d5ebbc](https://github.com/MagicMirrorModules/MMM-Buttons/commit/0d5ebbcb4a2eafd2b0fb620f427a9addaad9e305))
+* rename cspell script ([5d19b1a](https://github.com/MagicMirrorModules/MMM-Buttons/commit/5d19b1ad4fb2829ce9010434b11f42d93d4cb3fa))
+* update devDependencies ([6192f60](https://github.com/MagicMirrorModules/MMM-Buttons/commit/6192f60fbe553d6adbf94fb4797170d8a6acfa51))
+
+### Code Refactoring
+
+* align code base to new linter rules ([258b873](https://github.com/MagicMirrorModules/MMM-Buttons/commit/258b873fcd32ed1819a2f416f72c431a4171e481))
+
 ## [2.1.3](https://github.com/MagicMirrorModules/MMM-Buttons/compare/v2.1.2...v2.1.3) (2026-10-16)
 
 ### Maintenance
