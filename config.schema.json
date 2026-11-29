@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "buttons": {
+      "type": "array",
+      "description": "Configured GPIO buttons",
+      "items": {
+        "type": "object",
+        "required": ["pin"],
+        "properties": {
+          "pin": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "GPIO pin number using BCM numbering"
+          },
+          "name": {
+            "type": "string",
+            "description": "Button name used in log output and the debug view"
+          },
+          "activeLow": {
+            "type": "boolean",
+            "default": true,
+            "description": "True for a button connected to GND; false for active-high wiring"
+          },
+          "shortPress": {
+            "$ref": "#/$defs/actions",
+            "description": "Notifications to send for a short press"
+          },
+          "longPress": {
+            "$ref": "#/$defs/actions",
+            "description": "Notifications to send for a long press"
+          }
+        }
+      }
+    },
+    "minShortPressTime": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Minimum duration in milliseconds for a short press"
+    },
+    "maxShortPressTime": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1000,
+      "description": "Maximum duration in milliseconds for a short press"
+    },
+    "minLongPressTime": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3000,
+      "description": "Minimum duration in milliseconds for a long press"
+    },
+    "bounceTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 300,
+      "description": "Hardware debounce period in milliseconds passed to gpiomon"
+    },
+    "debugLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 5,
+      "description": "Maximum number of button events retained in the debug view"
+    }
+  },
+  "$defs": {
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["notification"],
+        "properties": {
+          "notification": {
+            "type": "string",
+            "description": "MagicMirror notification name"
+          },
+          "payload": {
+            "description": "Payload sent with the notification"
+          },
+          "title": {
+            "type": "string",
+            "description": "Optional alert title shown before a long-press action"
+          },
+          "message": {
+            "type": "string",
+            "description": "Optional alert message shown before a long-press action"
+          },
+          "imageFA": {
+            "type": "string",
+            "description": "Optional Font Awesome icon name shown in the alert"
+          }
+        }
+      }
+    }
+  }
+}
