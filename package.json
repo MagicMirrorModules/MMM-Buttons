@@ -38,6 +38,7 @@
     "simple-git-hooks": "^2.14.0"
   },
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-Buttons/demo.config.js node --run start:dev",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "test": "node --run lint && node --run test:unit",
