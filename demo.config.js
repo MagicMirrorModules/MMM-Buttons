@@ -1,7 +1,7 @@
 /**
  * Demo configuration for MMM-Buttons module development.
  *
- * Usage: npm run demo
+ * Usage: node --run demo
  */
 
 const config = {
