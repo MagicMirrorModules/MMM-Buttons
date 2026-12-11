@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.1](https://github.com/MagicMirrorModules/MMM-Buttons/compare/v2.2.0...v2.2.1) (2026-12-11)
+
+### Maintenance
+
+* preserve copyright line breaks ([9bfe8ef](https://github.com/MagicMirrorModules/MMM-Buttons/commit/9bfe8ef2af9fcf626d2fa66a5ce91ea2375978f4))
+* update devDependencies ([ad8b555](https://github.com/MagicMirrorModules/MMM-Buttons/commit/ad8b5556444475e41bc8905bb2eaf7dac3a4f839))
+
+### Documentation
+
+* "npm run" -> "node --run" ([5db0930](https://github.com/MagicMirrorModules/MMM-Buttons/commit/5db0930f4f2ed78b9caefd2311b12872d8ee1540))
+
 ## [2.2.0](https://github.com/MagicMirrorModules/MMM-Buttons/compare/v2.1.3...v2.2.0) (2026-11-29)
 
 ### Features
